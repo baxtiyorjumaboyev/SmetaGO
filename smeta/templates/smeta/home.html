@@ -1,0 +1,68 @@
+{% load static smeta_i18n %}<!doctype html>
+<html lang="{{ LANGUAGE_CODE }}">
+<head>
+{% include "smeta/_head.html" %}
+<title>{% t "Mening smetalarim" %} · SmetaGo</title>
+</head>
+{# Bosh sahifa — Android ilova (offline/src/shell.html) bosh ekrani bilan bir xil: ro'yxat, "+ Yangi smeta", zaxira nusxa #}
+<body class="in home" data-uid="{{ user.pk|default:'' }}">
+{% include "smeta/_winter_scene.html" %}
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="{% url 'obyekt_list' %}" style="color:inherit;text-decoration:none"><div class="mark"><img class="logo-img" src="{% static 'smeta/icons/logo.svg' %}" alt="" width="40" height="40"></div><div>SmetaGo</div></a>
+    {% include "smeta/_prefs.html" %}
+  </div>
+  <div class="ruler" aria-hidden="true"></div>
+</header>
+
+<main class="wrap off-home" id="home">
+  <div class="off-head">
+    <h1>{% t "Mening smetalarim" %}</h1>
+    <form method="post" action="{% url 'obyekt_create' %}" style="margin:0">{% csrf_token %}<button type="submit" class="btn pri lg btn-new-smeta">+ {% t "Yangi smeta" %}</button></form>
+  </div>
+
+  <div class="off-list" id="home-list">
+    {% for o in obyektlar %}
+    <article class="off-card" data-id="{{ o.pk }}">
+      <a class="off-open" href="{% url 'obyekt_app' o.pk %}"><b>{{ o.name }}</b>
+        <small>{% t "{0} xona" o.rooms_count %} · <span data-dt="{{ o.updated.isoformat }}">{{ o.updated|date:"d.m.Y, H:i" }}</span></small>
+        <span class="off-sum mono" data-floor></span></a>
+      <div class="off-acts">
+        <form method="post" action="{% url 'obyekt_copy' o.pk %}" style="margin:0">{% csrf_token %}<button class="btn sm">{% t "Nusxa" %}</button></form>
+        <form method="post" action="{% url 'obyekt_delete' o.pk %}" data-del data-name="{{ o.name }}" style="margin:0">{% csrf_token %}{% include "smeta/_del_btn.html" %}</form>
+      </div>
+    </article>
+    {% endfor %}
+    <p class="off-empty"{% if obyektlar %} hidden{% endif %}>{% t "Hali smeta yo'q. «+ Yangi smeta» tugmasi bilan boshlang." %}</p>
+  </div>
+
+  <section class="off-backup">
+    <h2>{% t "Zaxira nusxa" %}</h2>
+    <p>{% t "Smetalar hisobingizda saqlanadi. Zaxira nusxani telefondagi SmetaGo ilovasiga ham tiklash mumkin." %}</p>
+    <div class="row">
+      <button type="button" class="btn" id="export-btn">{% t "Zaxira nusxa olish" %}</button>
+      <button type="button" class="btn" id="import-btn">{% t "Zaxiradan tiklash" %}</button>
+    </div>
+  </section>
+
+  {% if user.is_authenticated and not is_guest %}
+  <div class="off-ver off-user">
+    <span>{{ user.get_full_name|default:user.username }}</span>
+    {% if tg_bot and not user.telegram %}<span class="tg-link">{% include "smeta/_telegram.html" %}</span>{% endif %}
+    <form method="post" action="{% url 'logout' %}" data-logout>{% csrf_token %}<button class="btn sm">{% t "Chiqish" %}</button></form>
+  </div>
+  {% endif %}
+</main>
+
+<div id="toast" class="toast" hidden></div>
+<div id="undo-bar" class="undo-bar" role="status" aria-live="polite" hidden><span></span><button type="button" class="btn sm">{% t "Qaytarish" %}</button></div>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+{% if messages %}<div hidden id="msgs">{% for m in messages %}<p>{{ m }}</p>{% endfor %}</div>{% endif %}
+<script>window.SMETAGO_HOME = {importUrl: "{% url 'zaxira_tiklash' %}", csrf: "{{ csrf_token }}"};</script>
+{{ dash|json_script:"dash-data" }}
+{{ ref|json_script:"smeta-ref" }}
+<script src="{% static 'smeta/js/data.js' %}"></script>
+<script src="{% static 'smeta/js/calc.js' %}"></script>
+<script src="{% static 'smeta/js/home.js' %}"></script>
+</body>
+</html>

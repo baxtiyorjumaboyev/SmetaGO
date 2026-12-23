@@ -1,9 +1,9 @@
 """SmetaGo sahifalari va API.
 
 Bo'limlar:
-  1. Ommaviy sahifalar  — bosh sahifa (sayt), namuna, yordam, maxfiylik
-  2. Kabinet            — boshqaruv paneli, smeta loyihalari, obyekt muharriri
-  3. Obyekt amallari    — yaratish, nusxa, o'chirish
+  1. Ommaviy sahifalar  — bosh sahifa (smetalar ro'yxati — APK bosh ekrani bilan bir xil), namuna, yordam, maxfiylik
+  2. Kabinet            — obyekt muharriri
+  3. Obyekt amallari    — yaratish, nusxa, o'chirish, zaxiradan tiklash
   4. API                — holatni saqlash (PUT), Excel fayl
   5. Hisob              — kirish, ro'yxatdan o'tish (ixtiyoriy; mehmon hisobi avtomatik — smeta/guest.py)
 
@@ -11,6 +11,7 @@ Hisob-kitob brauzerda (static/smeta/js/calc.js); server faqat saqlaydi va Excel 
 """
 import json
 
+from django.contrib import messages
 from django.contrib.auth import login
 from django.contrib.auth import views as auth_views
 from django.http import Http404, HttpResponse, HttpResponseNotAllowed, JsonResponse
@@ -45,10 +46,9 @@ def _my_obyekt(request, pk):
 # ---------- 1. Ommaviy sahifalar ----------
 
 def obyekt_list(request):
-    """Bosh sahifa: mehmonga — sayt, kirgan foydalanuvchiga — boshqaruv paneli."""
-    if not request.user.is_authenticated:
-        return render(request, "smeta/landing.html")
-    return render(request, "smeta/obyekt_list.html", _dash_context(request))
+    """Bosh sahifa — "Mening smetalarim": Android ilova (offline/src/shell.html) bosh ekrani bilan bir xil.
+    Mehmonga ham shu sahifa: "+ Yangi smeta" bosilganda hisob o'zi ochiladi (smeta/guest.py)."""
+    return render(request, "smeta/home.html", _dash_context(request))
 
 
 def demo(request):
@@ -67,13 +67,12 @@ def privacy_page(request):
 # ---------- 2. Kabinet ----------
 
 def loyihalar(request):
-    """Smeta loyihalari: barcha obyektlar jadvali va tezkor beton kalkulyatori."""
-    return render(request, "smeta/loyihalar.html", _dash_context(request))
+    """Eski manzil (smeta loyihalari) — endi hammasi bosh sahifada."""
+    return redirect("obyekt_list")
 
 
 def _dash_context(request):
-    """Boshqaruv paneli va loyihalar sahifasi uchun obyektlar.
-    Summalar brauzerda calc.js bilan hisoblanadi — ilovadagi bilan aynan bir xil."""
+    """Bosh sahifa uchun obyektlar. Pol maydoni brauzerda calc.js bilan hisoblanadi — ilovadagi bilan aynan bir xil."""
     obyektlar = list(request.user.obyektlar.all()) if request.user.is_authenticated else []
     ref = _ref()
     return {
@@ -115,6 +114,7 @@ def obyekt_copy(request, pk):
     if isinstance(state.get("obj"), dict):
         state["obj"]["name"] = name
     Obyekt.objects.create(owner=request.user, name=name, state=state)
+    messages.success(request, tr("Nusxa olindi"))
     return redirect("obyekt_list")
 
 
@@ -122,6 +122,36 @@ def obyekt_copy(request, pk):
 def obyekt_delete(request, pk):
     _my_obyekt(request, pk).delete()
     return redirect("obyekt_list")
+
+
+BACKUP_MAX_PROJECTS = 200
+
+
+@require_POST
+def zaxira_tiklash(request):
+    """Zaxira nusxadan tiklash: Android ilova yoki sayt yaratgan .json fayl (bir xil format:
+    {"app": "SmetaGo", "v": 1, "projects": [{"name", "state"}]}). Har smeta yangi obyekt bo'lib qo'shiladi."""
+    try:
+        data = json.loads(request.body)
+        projects = data["projects"] if isinstance(data, dict) and data.get("app") == "SmetaGo" else None
+        if not isinstance(projects, list):
+            raise ValueError
+    except (ValueError, KeyError, UnicodeDecodeError):
+        return JsonResponse({"error": tr("Fayl SmetaGo zaxira nusxasi emas")}, status=400)
+    owner, n = None, 0
+    for p in projects[:BACKUP_MAX_PROJECTS]:
+        state = p.get("state") if isinstance(p, dict) else None
+        if not isinstance(state, dict) or state.get("v") != 1:
+            continue
+        if state.pop("__fresh", None):   # ilovada ochilmagan yangi smeta — sayt bo'sh holatdan boshlaydi
+            state = {}
+        name = p.get("name") if isinstance(p.get("name"), str) and p["name"].strip() else tr("Yangi obyekt")
+        owner = owner or ensure_user(request)
+        o = Obyekt(owner=owner, name=name.strip()[:200], state=state)
+        o.sync_from_state()
+        o.save()
+        n += 1
+    return JsonResponse({"ok": True, "count": n})
 
 
 # ---------- 4. API ----------

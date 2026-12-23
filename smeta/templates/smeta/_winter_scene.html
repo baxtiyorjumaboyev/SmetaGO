@@ -1,0 +1,33 @@
+{# Qishki manzara: pastda qorli tepaliklar va archalar (faqat html.winter da ko'rinadi, css: .winter-scene) #}
+<div class="winter-scene" aria-hidden="true">
+  <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="ws-pine" viewBox="0 0 40 80">
+        <rect x="18" y="66" width="4" height="14" class="ws-trunk"/>
+        <path class="ws-tree" d="M20 0 33 22H26L37 42H29L40 66H0L11 42H3L14 22H7Z"/>
+        <path class="ws-cap" d="M20 0 27 12C24 14 22 11 20 13 18 11 16 14 13 12ZM14 22H26C27 26 23 24 21 27 19 24 16 27 13.5 24ZM11 42H29C30 46 25 44 22 47 19 44 15 47 10 45ZM5 62H35C37 66 30 64 26 67 22 64 15 67 3 65Z"/>
+      </symbol>
+      <linearGradient id="ws-near-g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="ws-near-a"/><stop offset="1" class="ws-near-b"/>
+      </linearGradient>
+    </defs>
+    <!-- uzoq tog'lar -->
+    <path class="ws-far" d="M0 150 90 104 150 128 250 70 330 118 420 92 520 132 610 84 700 120 800 60 880 108 980 86 1080 128 1170 78 1260 116 1350 94 1440 124V220H0Z"/>
+    <path class="ws-far-snow" d="M250 70 272 83 262 85 282 92 300 101 278 96 268 102 256 92 241 98 229 82ZM800 60 822 74 811 76 830 84 846 92 826 88 815 94 803 84 788 90 778 73ZM1170 78 1189 90 1179 92 1196 99 1208 105 1190 102 1180 107 1170 98 1157 103 1149 89Z"/>
+    <!-- o'rta tepaliklar va archalar -->
+    <path class="ws-mid" d="M0 170C120 140 220 150 320 160S520 136 640 150 860 172 980 152 1200 134 1300 150 1400 162 1440 158V220H0Z"/>
+    <g class="ws-trees-far">
+      <use href="#ws-pine" x="96" y="122" width="22" height="44"/><use href="#ws-pine" x="118" y="132" width="16" height="32"/>
+      <use href="#ws-pine" x="430" y="118" width="24" height="48"/><use href="#ws-pine" x="455" y="128" width="17" height="34"/>
+      <use href="#ws-pine" x="900" y="124" width="22" height="44"/><use href="#ws-pine" x="1230" y="108" width="24" height="48"/>
+      <use href="#ws-pine" x="1256" y="120" width="17" height="34"/>
+    </g>
+    <!-- yaqin qor qatlami -->
+    <path fill="url(#ws-near-g)" d="M0 196C160 176 300 186 440 192S700 178 860 186 1140 200 1280 186 1400 180 1440 184V220H0Z"/>
+    <g class="ws-trees-near">
+      <use href="#ws-pine" x="20" y="128" width="34" height="68"/><use href="#ws-pine" x="52" y="150" width="24" height="48"/>
+      <use href="#ws-pine" x="1340" y="118" width="40" height="80"/><use href="#ws-pine" x="1378" y="146" width="26" height="52"/>
+      <use href="#ws-pine" x="1310" y="160" width="20" height="40"/>
+    </g>
+  </svg>
+</div>

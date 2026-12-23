@@ -79,6 +79,7 @@ const RU={
  "Smeta tuzishni boshlash":"Начать смету",
  "Smetalar":"Сметы",
  "Mening smetalarim":"Мои сметы",
+ "Internet yo'q. Bu amal uchun aloqa kerak.":"Нет интернета. Для этого действия нужна связь.",
  "Zaxira nusxa":"Резервная копия",
  "Smetalar faqat shu telefonda saqlanadi. Ilovani o'chirish yoki telefonni almashtirishdan oldin zaxira nusxa oling.":"Сметы хранятся только на этом телефоне. Перед удалением приложения или сменой телефона сделайте резервную копию.",
  "Zaxira nusxa olish":"Сделать резервную копию",

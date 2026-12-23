@@ -114,7 +114,7 @@ class SmetaTests(TestCase):
         self.assertEqual(o.rooms_count, 2)
         self.assertEqual(self.c.get(url).json(), STATE)
 
-        list_page = self.c.get(reverse("loyihalar")).content.decode()
+        list_page = self.c.get("/").content.decode()
         self.assertIn("Chilonzor kvartira", list_page)
         self.assertIn("2 xona", list_page)
 
@@ -191,15 +191,15 @@ class SmetaTests(TestCase):
     def test_default_language_is_uzbek(self):
         r = self.c.get("/", HTTP_ACCEPT_LANGUAGE="ru")  # brauzer tili hisobga olinmaydi
         self.assertContains(r, '<html lang="uz">')
-        self.assertContains(r, "Obyektlar")
+        self.assertContains(r, "Mening smetalarim")
 
     def test_switch_to_russian(self):
         r = self.c.post("/i18n/setlang/", {"language": "ru", "next": "/"})
         self.assertRedirects(r, "/", fetch_redirect_response=False)
         page = self.c.get("/")
         self.assertContains(page, '<html lang="ru">')
-        self.assertContains(page, "Панель управления")
-        self.assertContains(self.c.get(reverse("loyihalar")), "Новая смета")
+        self.assertContains(page, "Мои сметы")
+        self.assertContains(page, "Новая смета")
         self.c.post(reverse("obyekt_create"))
         self.assertEqual(Obyekt.objects.get().name, "Новый объект")
 
@@ -304,16 +304,37 @@ class SmetaTests(TestCase):
         r = self.c.post(reverse("obyekt_excel", args=[other.pk]), json.dumps(self.XLSX_SHEETS), content_type="application/json")
         self.assertEqual(r.status_code, 404)
 
-    def test_landing_is_simple(self):
-        r = Client().get("/")
-        html = r.content.decode()
-        for needle in ('id="imkoniyatlar"', 'id="kim"', reverse("app"), reverse("help"), reverse("privacy")):
-            self.assertIn(needle, html)
-        # foydalanuvchi talabi: kalkulyator, beton bo'limi, oflayn va "Qanday ishlaydi" bosh sahifada yo'q
-        for gone in ('id="calc"', 'id="beton-sec"', 'id="qanday"', "data-feat-oflayn", "Internetsiz",
-                     "smeta/js/calc.js", "smeta/js/landing.js", "smeta/js/app.js"):
-            self.assertNotIn(gone, html)
-        self.assertNotIn("PDF", html)  # PDF funksiyasi yo'q — va'da qilinmaydi
+    def test_home_same_as_android_app(self):
+        """Bosh sahifa — Android ilova bosh ekrani bilan bir xil (foydalanuvchi talabi, 2026-12-23)."""
+        for c in (Client(), self.c):
+            html = c.get("/").content.decode()
+            for needle in ("Mening smetalarim", 'id="home-list"', 'class="off-backup"', 'id="export-btn"',
+                           'id="import-btn"', reverse("obyekt_create"), "smeta/js/home.js", 'class="winter-scene"'):
+                self.assertIn(needle, html)
+            # eski boshqaruv paneli va tanishtiruv sahifasi yo'q
+            for gone in ('class="sb"', 'id="kpis"', 'id="qc-section"', 'id="imkoniyatlar"', "smeta/js/app.js"):
+                self.assertNotIn(gone, html)
+        self.assertRedirects(self.c.get(reverse("loyihalar")), "/")
+
+    def test_backup_restore(self):
+        """Zaxira nusxa — ilova bilan bir xil format; har smeta yangi obyekt bo'ladi."""
+        url = reverse("zaxira_tiklash")
+        data = {"app": "SmetaGo", "v": 1, "projects": [
+            {"id": "p1", "name": "Telefondagi", "state": STATE},
+            {"id": "p2", "name": "Bo'sh", "state": {"v": 1, "obj": {"name": "Bo'sh"}, "__fresh": True}},
+            {"id": "p3", "name": "Buzuq", "state": {"v": 2}},
+        ]}
+        r = self.c.post(url, json.dumps(data), content_type="application/json")
+        self.assertEqual(r.json(), {"ok": True, "count": 2})
+        self.assertEqual(Obyekt.objects.get(name="Chilonzor kvartira").state, STATE)  # nom holatdan
+        self.assertEqual(Obyekt.objects.get(name="Bo'sh").state, {})
+        self.assertEqual(self.c.post(url, '{"app":"x"}', content_type="application/json").status_code, 400)
+        self.assertEqual(self.c.post(url, "{bad", content_type="application/json").status_code, 400)
+        self.assertEqual(self.c.get(url).status_code, 405)
+        # mehmonga tiklashda hisob o'zi ochiladi
+        anon = Client()
+        anon.post(url, json.dumps(data), content_type="application/json")
+        self.assertTrue(Obyekt.objects.filter(owner__username__startswith="mehmon-").exists())
 
     def test_demo_page_and_public_excel(self):
         anon = Client()
@@ -343,14 +364,6 @@ class SmetaTests(TestCase):
             self.assertContains(c.get(reverse(name)), uz)
             c.cookies["django_language"] = "ru"
             self.assertContains(c.get(reverse(name)), ru)
-
-    def test_dashboard_panels_menu(self):
-        """Boshqaruv paneli: ortiqcha panellarsiz soddalashtirilgan (kpis, qc-section, dash-rows)."""
-        html = self.c.get("/").content.decode()
-        self.assertIn('id="kpis"', html)
-        self.assertIn('id="qc-section"', html)
-        self.assertIn('id="dash-rows"', html)
-        self.assertNotIn("smeta/js/room3d.js", html)
 
     def test_svg_icons_are_valid_xml(self):
         """Brauzer <img> dagi SVG'ni qat'iy XML sifatida o'qiydi: xato bo'lsa logotip ko'rinmaydi.
@@ -415,7 +428,7 @@ class TelegramLoginTests(TestCase):
             acct = TelegramAccount.objects.get(tg_id=777)
             self.assertEqual(acct.user.username, "ali_uz")
             self.assertFalse(acct.user.has_usable_password())
-            self.assertContains(c.get("/"), 'id="kpis"')  # kirgan — dashboard
+            self.assertContains(c.get("/"), 'class="off-ver off-user"')  # kirgan — ismi va "Chiqish"
             # nonce bir martalik: shu manzilni qayta ishlatib bo'lmaydi
             self.assertEqual(Client().get(url, tg_signed(id=777, first_name="Ali")).status_code, 403)
             # ikkinchi marta (yangi sahifadan) — o'sha hisob, yangisi ochilmaydi
@@ -499,23 +512,20 @@ class ShellPagesTests(TestCase):
     def setUp(self):
         self.user = User.objects.create_user("ali", password="SmetaGo-2026!")
 
-    def test_dashboard_and_projects_pages(self):
+    def test_home_lists_own_objects(self):
         c = Client()
         c.force_login(self.user)
         o = Obyekt.objects.create(owner=self.user, name="Chilonzor", state=STATE)
-        for url in ("/", reverse("loyihalar")):
-            r = c.get(url)
-            self.assertContains(r, 'class="sb"')          # yon panel
-            self.assertContains(r, 'id="dash-data"')      # summalar brauzerda (calc.js)
-            self.assertNotContains(r, "smeta/js/room3d.js")
-        page = c.get(reverse("loyihalar")).content.decode()
-        self.assertIn(f'data-id="{o.pk}"', page)
-        self.assertIn('id="qc"', page)                    # tezkor kalkulyator
-        self.assertEqual(Client().get(reverse("loyihalar")).status_code, 200)  # login shart emas
+        page = c.get("/").content.decode()
+        self.assertIn(f'<article class="off-card" data-id="{o.pk}">', page)
+        self.assertIn('id="dash-data"', page)             # pol maydoni brauzerda (calc.js)
+        self.assertIn('data-del data-name="Chilonzor"', page)
+        self.assertIn('class="off-empty" hidden', page)
+        self.assertEqual(Client().get("/").status_code, 200)  # login shart emas
         other = User.objects.create_user("vali", password="SmetaGo-2026!")
         c2 = Client()
         c2.force_login(other)
-        self.assertNotIn("Chilonzor", c2.get(reverse("loyihalar")).content.decode())  # faqat o'z obyektlari
+        self.assertNotIn("Chilonzor", c2.get("/").content.decode())  # faqat o'z obyektlari
 
     def test_remember_me(self):
         c = Client()
@@ -559,7 +569,8 @@ class GuestModeTests(TestCase):
         r = c.put(reverse("obyekt_state", args=[o.pk]), json.dumps(STATE), content_type="application/json")
         self.assertEqual(r.status_code, 200)
         dash = c.get("/").content.decode()
-        self.assertIn("Mehmon", dash)
+        self.assertIn("Chilonzor kvartira", dash)
+        self.assertNotIn("off-user", dash)  # ilovadagi kabi: mehmonga hisob qatori yo'q
         self.assertNotIn('action="/chiqish/"', dash)  # chiqsa obyektlari yo'qoladi — tugma yo'q
         c.post(reverse("obyekt_create"))
         self.assertEqual(User.objects.count(), 1)  # ikkinchi obyekt — o'sha hisobga

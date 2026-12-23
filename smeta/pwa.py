@@ -29,7 +29,7 @@ PRECACHE_STATIC = [
     "smeta/js/data.js",
     "smeta/js/calc.js",
     "smeta/js/app.js",
-    "smeta/js/dashboard.js",
+    "smeta/js/home.js",
     "smeta/js/panels.js",
     "smeta/js/room3d.js",
     "smeta/js/auth.js",

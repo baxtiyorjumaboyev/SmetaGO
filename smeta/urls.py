@@ -20,6 +20,7 @@ urlpatterns = [
     path("obyekt/yangi/", views.obyekt_create, name="obyekt_create"),
     path("obyekt/<int:pk>/nusxa/", views.obyekt_copy, name="obyekt_copy"),
     path("obyekt/<int:pk>/ochirish/", views.obyekt_delete, name="obyekt_delete"),
+    path("zaxira/tiklash/", views.zaxira_tiklash, name="zaxira_tiklash"),
 
     # 4. API
     path("api/obyekt/<int:pk>/state/", views.obyekt_state, name="obyekt_state"),

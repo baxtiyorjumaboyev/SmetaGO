@@ -7,11 +7,8 @@
 <body{% if o %} class="in"{% endif %} data-uid="{{ user.pk|default:'' }}">
 <header class="top">
   <div class="wrap">
-    {% if o %}
-    <a class="btn sm" href="{% url 'obyekt_list' %}" title="{% t 'Barcha obyektlar' %}">←<span class="deskonly"> {% t "Obyektlar" %}</span></a>
-    {% else %}
-    <a class="btn sm" href="{% url 'obyekt_list' %}" title="{% t 'Boshqaruv paneli' %}">←<span class="deskonly"> {% t "Boshqaruv paneli" %}</span></a>
-    {% endif %}
+    {# Android ilovadagi kabi: "← Smetalar" — bosh sahifaga (Mening smetalarim) #}
+    <a class="btn sm" href="{% url 'obyekt_list' %}" id="home-btn">← <span>{% t "Smetalar" %}</span></a>
     <div class="brand"><div class="mark"><img class="logo-img" src="{% static 'smeta/icons/logo.svg' %}" alt="" width="40" height="40"></div><div>SmetaGo</div></div>
     <div class="objmeta">
       <input class="inp" id="o-name" data-o="name" aria-label="{% t 'Obyekt nomi' %}" placeholder="{% t 'Obyekt nomi' %}">
