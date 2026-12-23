@@ -6,10 +6,9 @@
   try{var s=localStorage.getItem(KEY);if(s==="light"||s==="dark")root.setAttribute("data-theme",s)}catch(e){}
   // til — faqat serverdan (<html lang>): brauzer xotirasidagi eski tanlov sahifani aralash tilga o'tkazmasin
   try{localStorage.removeItem("smetago-lang")}catch(e){}
-  // qishki muhit (qor — winter.js): tanlanmagan bo'lsa dekabr–fevralda yoqiq.
-  // Hozircha faqat saytda: oflayn ilovada (APK, <meta name="smetago-version">) hali qo'shilmagan.
+  // qishki muhit (qor — winter.js): tanlanmagan bo'lsa dekabr–fevralda yoqiq (saytda ham, Android ilovada ham)
   try{var w=localStorage.getItem("smetago-winter"),mo=new Date().getMonth();
-    if(!document.querySelector('meta[name="smetago-version"]')&&(w==="on"||(w!=="off"&&(mo===11||mo<2))))root.classList.add("winter")}catch(e){}
+    if(w==="on"||(w!=="off"&&(mo===11||mo<2)))root.classList.add("winter")}catch(e){}
   function cur(){return root.getAttribute("data-theme")||(mq&&mq.matches?"dark":"light")}
   function sync(){var dark=cur()==="dark";
     // o'rnatilgan ilovada holat paneli rangi sarlavhaga mos bo'lsin (foydalanuvchi tanlagan rejim bo'yicha)

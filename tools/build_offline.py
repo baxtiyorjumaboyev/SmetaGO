@@ -88,6 +88,9 @@ def main():
         "/*@@DATA_JS@@*/": safe_script(read(STATIC / "js" / "data.js"), "data.js"),
         "/*@@CALC_JS@@*/": safe_script(read(STATIC / "js" / "calc.js"), "calc.js"),
         "/*@@STORE_JS@@*/": safe_script(read(SRC / "store.js"), "store.js"),
+        "/*@@WINTER_JS@@*/": safe_script(read(STATIC / "js" / "winter.js"), "winter.js"),
+        # qishki manzara — saytdagi bilan bitta fayl ({# Django izohi #} olib tashlanadi)
+        "@@WINTER_SCENE@@": re.sub(r"\{#.*?#\}\n?", "", read(ROOT / "smeta" / "templates" / "smeta" / "_winter_scene.html"), flags=re.S),
         "/*@@APP_JS@@*/": safe_script(read(STATIC / "js" / "app.js"), "app.js"),
         "@@REF_UZ@@": json_for_script(refs["uz"]),
         "@@REF_RU@@": json_for_script(refs["ru"]),
