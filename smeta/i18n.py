@@ -26,6 +26,8 @@ RU = {
     "Hali obyekt yo'q. «Yangi smeta» tugmasi bilan boshlang.": "Объектов пока нет. Начните с кнопки «Новая смета».",
     "Til": "Язык",
     "Tungi rejim": "Ночной режим",
+    "Qorni o'chirish": "Выключить снег",
+    "Qor yog'dirish": "Включить снег",
     "Kunduzgi rejim": "Дневной режим",
     # kirish (login yoki telefon) va parolni tiklash
     "(ixtiyoriy)": "(необязательно)",

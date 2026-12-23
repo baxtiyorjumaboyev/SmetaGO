@@ -95,6 +95,8 @@ const RU={
  "Fayl SmetaGo zaxira nusxasi emas":"Файл не является резервной копией SmetaGo",
  "Obyekt nomi":"Название объекта",
  "Tungi rejim":"Ночной режим",
+ "Qorni o'chirish":"Выключить снег",
+ "Qor yog'dirish":"Включить снег",
  "Kunduzgi rejim":"Дневной режим",
  "Saqlandi: {0}":"Сохранено: {0}",
  "Hajmlar bilan tayyor smetani buyurtmachiga yuboring.":"Отправьте заказчику готовую смету с объёмами.",

@@ -24,6 +24,7 @@ PRECACHE_STATIC = [
     "smeta/css/style.css",
     "smeta/js/prefs.js",
     "smeta/js/pwa.js",
+    "smeta/js/winter.js",
     "smeta/js/i18n.js",
     "smeta/js/data.js",
     "smeta/js/calc.js",

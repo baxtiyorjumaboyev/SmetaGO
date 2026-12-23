@@ -6,6 +6,10 @@
     <button name="language" value="uz" data-lang="uz" lang="uz" title="O'zbekcha" aria-pressed="{% if LANGUAGE_CODE == 'uz' %}true{% else %}false{% endif %}">UZ</button>
     <button name="language" value="ru" data-lang="ru" lang="ru" title="Русский" aria-pressed="{% if LANGUAGE_CODE == 'ru' %}true{% else %}false{% endif %}">RU</button>
   </form>
+  <button type="button" class="themebtn winterbtn" data-winter-toggle aria-pressed="false"
+          data-l-off="{% t "Qorni o'chirish" %}" data-l-on="{% t "Qor yog'dirish" %}" title="{% t "Qorni o'chirish" %}" aria-label="{% t "Qorni o'chirish" %}">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12h20M12 2v20M20 16l-4-4 4-4M4 8l4 4-4 4M16 4l-4 4-4-4M8 20l4-4 4 4"/></svg>
+  </button>
   <button type="button" class="themebtn" data-theme-toggle aria-pressed="false"
           data-l-night="{% t 'Tungi rejim' %}" data-l-day="{% t 'Kunduzgi rejim' %}" title="{% t 'Tungi rejim' %}" aria-label="{% t 'Tungi rejim' %}">
     <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>

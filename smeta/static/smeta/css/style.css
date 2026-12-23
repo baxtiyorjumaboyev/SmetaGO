@@ -1645,3 +1645,22 @@ button[type="submit"].btn.pri.lg,form button.btn.pri.lg,form button.btn.pri.lg:h
 
 /* Muharrir: son maydonlari butunlay bo'sh ko'rinsin (kulrang "0,00", "1" maslahatlari yo'q) — oflayn ilova bilan bir xil */
 #app input.numin::placeholder,#modal input.numin::placeholder{color:transparent}
+
+/* ===== Qishki muhit (html.winter — prefs.js, qor — js/winter.js) ===== */
+.snow-canvas{position:fixed;inset:0;pointer-events:none;z-index:35}
+.winterbtn[aria-pressed="true"]{color:#0284c7;border-color:#7dd3fc}
+.in .top .winterbtn[aria-pressed="true"],.winter .sb .winterbtn[aria-pressed="true"]{color:#bae6fd;border-color:rgba(186,230,253,.55)}
+/* muzday osmon: sahifa tepasida sovuq ko'kish nur */
+html.winter body{background:radial-gradient(1400px 520px at 50% -160px,rgba(170,205,238,.5),transparent 72%) no-repeat,var(--bg)}
+html.winter[data-theme="dark"] body{background:radial-gradient(1400px 560px at 50% -160px,rgba(72,120,190,.28),transparent 72%) no-repeat,var(--bg)}
+@media (prefers-color-scheme: dark){html.winter:not([data-theme="light"]) body{background:radial-gradient(1400px 560px at 50% -160px,rgba(72,120,190,.28),transparent 72%) no-repeat,var(--bg)}}
+/* sarlavha "tomi": ustida qor qatlami, ostida muz sumalaklari */
+html.winter .top{position:relative}
+html.winter .top::after,html.winter .tb::after,html.winter .ah::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 5px);height:22px;pointer-events:none;z-index:5;
+  background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='22' viewBox='0 0 180 22'%3E%3Cdefs%3E%3ClinearGradient id='i' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23f0f8ff' stop-opacity='.95'/%3E%3Cstop offset='1' stop-color='%239fcff2' stop-opacity='.1'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath fill='url(%23i)' d='M13 5l3 13 3-13zM39 5l2 8 2-8zM62 5l3.5 16 3.5-16zM96 5l2 7 2-7zM120 5l3 12 3-12zM149 5l2.5 9 2.5-9zM167 5l1.5 6 1.5-6z'/%3E%3Cpath fill='%23fff' d='M0 0H180V4C170 7 162 4 154 6 146 8 138 5 128 6.5 118 8 110 4.5 100 6 90 7.5 82 5 72 6.5 62 8 54 4.5 44 6 34 7.5 26 5 16 6.5 8 7.6 4 5.5 0 6Z'/%3E%3C/svg%3E") repeat-x 0 0/180px 22px;
+  filter:drop-shadow(0 1px 1.5px rgba(30,64,110,.28))}
+/* logotip ustida qor qalpoqchasi */
+html.winter .brand .mark,html.winter .sb-logo{position:relative;overflow:visible}
+html.winter .brand .mark::before,html.winter .sb-logo::before{content:"";position:absolute;left:-2px;right:-2px;top:-4px;height:8px;border-radius:50% 50% 45% 45%/90% 90% 35% 35%;
+  background:radial-gradient(120% 140% at 35% 20%,#fff 55%,#dbeafe);box-shadow:0 1px 1.5px rgba(30,64,110,.35);pointer-events:none;z-index:1}
+@media print{.snow-canvas{display:none}html.winter .top::after,html.winter .tb::after,html.winter .ah::after,html.winter .brand .mark::before{display:none}}
