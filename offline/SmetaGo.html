@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="smetago-version" content="1798028766">
+<meta name="smetago-version" content="1798051762">
 <title>SmetaGo</title>
 <script>
 /* til (UZ/RU) va ekran (ro'yxat yoki muharrir) — sahifa chizilishidan oldin */
@@ -1701,6 +1701,45 @@ html.winter .brand .mark,html.winter .sb-logo{position:relative;overflow:visible
 html.winter .brand .mark::before,html.winter .sb-logo::before{content:"";position:absolute;left:-2px;right:-2px;top:-4px;height:8px;border-radius:50% 50% 45% 45%/90% 90% 35% 35%;
   background:radial-gradient(120% 140% at 35% 20%,#fff 55%,#dbeafe);box-shadow:0 1px 1.5px rgba(30,64,110,.35);pointer-events:none;z-index:1}
 @media print{.snow-canvas{display:none}html.winter .top::after,html.winter .tb::after,html.winter .ah::after,html.winter .brand .mark::before{display:none}}
+
+/* ===== Bosh sahifa "Mening smetalarim" — Android ilova bosh ekrani bilan bir xil (offline/src/shell.html) ===== */
+body.home{padding-bottom:24px}
+.off-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin:24px 0 16px}
+.off-head h1{margin:0;font-size:clamp(24px,5vw,34px)}
+.off-list{display:flex;flex-direction:column;gap:10px}
+.off-card{display:flex;align-items:center;gap:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow)}
+.off-card[hidden]{display:none}
+.off-open{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px;color:var(--ink);text-decoration:none}
+.off-open b{font-size:16px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.off-open small{color:var(--muted);font-size:12.5px}
+.off-sum{color:var(--accent);font-weight:700;font-size:15px;margin-top:2px}
+.off-sum:empty{display:none}
+.off-acts{display:flex;gap:6px;align-items:center;flex:none}
+.off-acts .btn{min-height:40px}
+.off-empty{color:var(--muted);text-align:center;padding:32px 12px;border:1px dashed var(--line);border-radius:12px}
+.off-empty[hidden]{display:none}
+.off-backup{margin-top:28px;padding:16px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.off-backup h2{font-size:16px;margin:0 0 6px}
+.off-backup p{margin:0 0 12px;color:var(--muted);font-size:13.5px}
+.off-backup .row{display:flex;flex-wrap:wrap;gap:8px}
+.off-ver{margin:18px 0 8px;text-align:center;color:var(--muted);font-size:12px}
+.off-user{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.off-user form{margin:0}
+.home .netbadge{order:-1}
+
+/* ===== Qishki manzara (bosh sahifa pastida): tog'lar, qorli tepaliklar, archalar ===== */
+.winter-scene{display:none}
+html.winter .winter-scene{display:block;position:fixed;left:0;right:0;bottom:0;height:clamp(120px,22vh,230px);pointer-events:none;z-index:0}
+html.winter .winter-scene svg{width:100%;height:100%;display:block}
+html.winter body.home{padding-bottom:clamp(130px,24vh,240px)}
+html.winter .home .top,html.winter .home main{position:relative;z-index:1}
+.winter-scene{--ws-far:#d5e3f1;--ws-far-snow:#fff;--ws-mid:#e7f0f9;--ws-near-a:#fff;--ws-near-b:#f1f6fb;--ws-tree:#3f6b5a;--ws-trunk:#6b4f3a;--ws-cap:#fff}
+html[data-theme="dark"] .winter-scene{--ws-far:#1c2b44;--ws-far-snow:#c9d9ec;--ws-mid:#25385a;--ws-near-a:#cfdcec;--ws-near-b:#9fb3cc;--ws-tree:#173a33;--ws-trunk:#3a2c22;--ws-cap:#e3edf8}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .winter-scene{--ws-far:#1c2b44;--ws-far-snow:#c9d9ec;--ws-mid:#25385a;--ws-near-a:#cfdcec;--ws-near-b:#9fb3cc;--ws-tree:#173a33;--ws-trunk:#3a2c22;--ws-cap:#e3edf8}}
+.ws-far{fill:var(--ws-far)}.ws-far-snow{fill:var(--ws-far-snow);opacity:.85}.ws-mid{fill:var(--ws-mid)}
+.ws-near-a{stop-color:var(--ws-near-a)}.ws-near-b{stop-color:var(--ws-near-b)}
+.ws-tree{fill:var(--ws-tree)}.ws-trunk{fill:var(--ws-trunk)}.ws-cap{fill:var(--ws-cap)}
+.ws-trees-far{opacity:.75}
 </style>
 <style>
 /* oflayn ilova: ro'yxat / muharrir ekranlari */
@@ -1770,7 +1809,7 @@ html.winter .brand .mark::before,html.winter .sb-logo::before{content:"";positio
       <button type="button" class="btn" id="import-btn" data-t="Zaxiradan tiklash">Zaxiradan tiklash</button>
     </div>
   </section>
-  <p class="off-ver"><span data-t="Versiya">Versiya</span>: 2026-12-23 17:26</p>
+  <p class="off-ver"><span data-t="Versiya">Versiya</span>: 2026-12-23 23:49</p>
 </main>
 
 <div id="modal" hidden></div>
@@ -1867,6 +1906,7 @@ const RU={
  "Smeta tuzishni boshlash":"Начать смету",
  "Smetalar":"Сметы",
  "Mening smetalarim":"Мои сметы",
+ "Internet yo'q. Bu amal uchun aloqa kerak.":"Нет интернета. Для этого действия нужна связь.",
  "Zaxira nusxa":"Резервная копия",
  "Smetalar faqat shu telefonda saqlanadi. Ilovani o'chirish yoki telefonni almashtirishdan oldin zaxira nusxa oling.":"Сметы хранятся только на этом телефоне. Перед удалением приложения или сменой телефона сделайте резервную копию.",
  "Zaxira nusxa olish":"Сделать резервную копию",
