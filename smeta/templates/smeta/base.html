@@ -24,22 +24,13 @@
   .auth a{color:var(--accent);font-weight:600}
 </style>
 </head>
-<body class="site{% if user.is_authenticated %} in{% endif %}" data-uid="{{ user.pk|default:'' }}">
+{# Sarlavha — Android ilovadagi kabi: "← Smetalar", logotip, til / qor / rejim #}
+<body class="site in" data-uid="{{ user.pk|default:'' }}">
 <header class="top">
   <div class="wrap">
+    <a class="btn sm" href="{% url 'obyekt_list' %}">← <span>{% t "Smetalar" %}</span></a>
     <a class="brand" href="{% url 'obyekt_list' %}" style="color:inherit;text-decoration:none"><div class="mark"><img class="logo-img" src="{% static 'smeta/icons/logo.svg' %}" alt="" width="40" height="40"></div><div>SmetaGo</div></a>
-    {% block nav %}{% endblock %}
     {% include "smeta/_prefs.html" %}
-    {% if user.is_authenticated %}
-    <div class="userbar">
-      <span class="uchip"><span class="avatar" aria-hidden="true">{% if is_guest %}SG{% else %}{{ user.username|slice:":2"|upper }}{% endif %}</span><span class="deskonly"><b>{% if is_guest %}{% t "Mehmon" %}{% else %}{{ user.username }}{% endif %}</b><small>{% if user.is_superuser %}{% t "Admin" %}{% else %}{% t "Foydalanuvchi" %}{% endif %}</small></span></span>
-      {% if not is_guest %}<form method="post" action="{% url 'logout' %}" data-logout>{% csrf_token %}<button class="btn sm">{% t "Chiqish" %}</button></form>{% endif %}
-    </div>
-    {% else %}
-    <div class="userbar">
-      <a class="btn sm pri btn-new-smeta" href="{% url 'app' %}">+ {% t "Yangi smeta" %}</a>
-    </div>
-    {% endif %}
   </div>
   <div class="ruler" aria-hidden="true"></div>
 </header>
@@ -51,7 +42,7 @@
   <div class="wrap">
     <span>© 2026 SmetaGo</span>
     <nav aria-label="{% t "Sayt" %}">
-      <a href="{% url 'demo' %}">{% t "Smeta kalkulyatori" %}</a>
+      <a href="{% url 'obyekt_list' %}">{% t "Mening smetalarim" %}</a>
       <a href="{% url 'help' %}">{% t "Yordam" %}</a>
       <a href="{% url 'privacy' %}">{% t "Maxfiylik" %}</a>
     </nav>

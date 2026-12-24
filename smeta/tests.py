@@ -315,6 +315,14 @@ class SmetaTests(TestCase):
             for gone in ('class="sb"', 'id="kpis"', 'id="qc-section"', 'id="imkoniyatlar"', "smeta/js/app.js"):
                 self.assertNotIn(gone, html)
         self.assertRedirects(self.c.get(reverse("loyihalar")), "/")
+        # eski namuna muharriri (/app/) — smeta ro'yxatga tushmas edi; endi bosh sahifaga
+        self.assertRedirects(Client().get(reverse("app")), "/")
+        # ilovadagi kabi: shrift internetdan yuklanmaydi; boshqa sahifalarda ham "← Smetalar"
+        for url in ("/", reverse("help"), reverse("privacy"), reverse("login"), reverse("demo")):
+            self.assertNotContains(Client().get(url), "fonts.googleapis.com")
+        help_page = Client().get(reverse("help")).content.decode()
+        self.assertIn('href="/">← <span>Smetalar</span></a>', help_page)
+        self.assertNotIn('href="/app/"', help_page)
 
     def test_backup_restore(self):
         """Zaxira nusxa — ilova bilan bir xil format; har smeta yangi obyekt bo'ladi."""

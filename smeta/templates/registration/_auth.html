@@ -22,7 +22,7 @@
     <div class="ah-body">{% if messages %}{% for m in messages %}<p class="au-msg">{{ m }}</p>{% endfor %}{% endif %}{% block form %}{% endblock %}</div>
   </section>
 </main>
-<footer class="ah-foot"><span>© 2026 SmetaGo. {% t "Barcha huquqlar himoyalangan." %}</span><nav><a href="{% url 'demo' %}">{% t "Namuna" %}</a><a href="{% url 'help' %}">{% t "Yordam" %}</a><a href="{% url 'privacy' %}">{% t "Maxfiylik" %}</a></nav></footer>
+<footer class="ah-foot"><span>© 2026 SmetaGo. {% t "Barcha huquqlar himoyalangan." %}</span><nav><a href="{% url 'obyekt_list' %}">{% t "Mening smetalarim" %}</a><a href="{% url 'help' %}">{% t "Yordam" %}</a><a href="{% url 'privacy' %}">{% t "Maxfiylik" %}</a></nav></footer>
 <script src="{% static 'smeta/js/auth.js' %}"></script>
 </body>
 </html>

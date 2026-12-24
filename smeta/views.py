@@ -51,6 +51,11 @@ def obyekt_list(request):
     return render(request, "smeta/home.html", _dash_context(request))
 
 
+def app_redirect(request):
+    """Eski /app/ manzili (namuna muharriri) — u yerdagi smeta ro'yxatga tushmas edi; endi "Mening smetalarim"ga."""
+    return redirect("obyekt_list")
+
+
 def demo(request):
     """Namuna smeta: ro'yxatdan o'tmasdan to'liq ilova. Holat faqat brauzerda saqlanadi."""
     return render(request, "smeta/app.html", {"o": None, "ref": _ref()})
