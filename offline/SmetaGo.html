@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff">
-<meta name="smetago-version" content="1798053959">
+<meta name="smetago-version" content="1798194229">
 <title>SmetaGo</title>
 <script>
 /* til (UZ/RU) va ekran (ro'yxat yoki muharrir) — sahifa chizilishidan oldin */
@@ -1686,10 +1686,8 @@ button[type="submit"].btn.pri.lg,form button.btn.pri.lg,form button.btn.pri.lg:h
 .snow-canvas{position:fixed;inset:0;pointer-events:none;z-index:35}
 .winterbtn[aria-pressed="true"]{color:#0284c7;border-color:#7dd3fc}
 .in .top .winterbtn[aria-pressed="true"],.winter .sb .winterbtn[aria-pressed="true"]{color:#bae6fd;border-color:rgba(186,230,253,.55)}
-/* muzday osmon: sahifa tepasida sovuq ko'kish nur */
-html.winter body{background:radial-gradient(1400px 520px at 50% -160px,rgba(170,205,238,.5),transparent 72%) no-repeat,var(--bg)}
-html.winter[data-theme="dark"] body{background:radial-gradient(1400px 560px at 50% -160px,rgba(72,120,190,.28),transparent 72%) no-repeat,var(--bg)}
-@media (prefers-color-scheme: dark){html.winter:not([data-theme="light"]) body{background:radial-gradient(1400px 560px at 50% -160px,rgba(72,120,190,.28),transparent 72%) no-repeat,var(--bg)}}
+/* muzday osmon — butun ekran fonida .winter-scene (pastda); body shaffof bo'ladi, aks holda fonni yopadi */
+html.winter body{background:transparent}
 /* sarlavha "tomi": ustida qor qatlami, ostida muz sumalaklari */
 html.winter .top{position:relative}
 html.winter .top::after,html.winter .tb::after,html.winter .ah::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 5px);height:22px;pointer-events:none;z-index:5;
@@ -1726,19 +1724,49 @@ body.home{padding-bottom:24px}
 .off-user form{margin:0}
 .home .netbadge{order:-1}
 
-/* ===== Qishki manzara (bosh sahifa pastida): tog'lar, qorli tepaliklar, archalar ===== */
+/* ===== Qishki fon (barcha sahifalar, sayt va Android ilova): osmon + qorli tog'lar va archalar =====
+ * Sahna ekranga mahkamlangan (fixed) va z-index:-1 — matn va kartalar doim ustida, aylantirganda fon joyida qoladi. */
 .winter-scene{display:none}
-html.winter .winter-scene{display:block;position:fixed;left:0;right:0;bottom:0;height:clamp(120px,22vh,230px);pointer-events:none;z-index:0}
-html.winter .winter-scene svg{width:100%;height:100%;display:block}
-html.winter body.home{padding-bottom:clamp(130px,24vh,240px)}
-html.winter .home .top,html.winter .home main{position:relative;z-index:1}
-.winter-scene{--ws-far:#d5e3f1;--ws-far-snow:#fff;--ws-mid:#e7f0f9;--ws-near-a:#fff;--ws-near-b:#f1f6fb;--ws-tree:#3f6b5a;--ws-trunk:#6b4f3a;--ws-cap:#fff}
-html[data-theme="dark"] .winter-scene{--ws-far:#1c2b44;--ws-far-snow:#c9d9ec;--ws-mid:#25385a;--ws-near-a:#cfdcec;--ws-near-b:#9fb3cc;--ws-tree:#173a33;--ws-trunk:#3a2c22;--ws-cap:#e3edf8}
-@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .winter-scene{--ws-far:#1c2b44;--ws-far-snow:#c9d9ec;--ws-mid:#25385a;--ws-near-a:#cfdcec;--ws-near-b:#9fb3cc;--ws-tree:#173a33;--ws-trunk:#3a2c22;--ws-cap:#e3edf8}}
-.ws-far{fill:var(--ws-far)}.ws-far-snow{fill:var(--ws-far-snow);opacity:.85}.ws-mid{fill:var(--ws-mid)}
+html.winter .winter-scene{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ws-sky{position:absolute;inset:0;background:var(--ws-sky)}
+html.winter .winter-scene svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(150px,27vh,290px);display:block}
+html.winter body.home{padding-bottom:clamp(150px,26vh,280px)}
+/* kunduzi: tiniq ko'k osmon, o'ng tepada qishki quyosh nuri */
+.winter-scene{
+  --ws-sky:radial-gradient(520px 360px at 86% 4%,rgba(255,246,214,.95),rgba(255,236,190,.35) 38%,transparent 70%),
+           linear-gradient(180deg,#4aa8ef 0%,#8acdf9 34%,#cdebff 66%,#eef8ff 100%);
+  --ws-far-a:#a9d3f3;--ws-far-b:#cfe6f8;--ws-far-snow:#fff;--ws-mid:#e4f2fc;--ws-near-a:#fff;--ws-near-b:#eaf4fc;
+  --ws-tree:#1f7a55;--ws-trunk:#7a5233;--ws-cap:#fff;--ws-spark:#fff}
+/* tunda: to'q ko'k osmon, yulduzlar va oy nuri */
+html[data-theme="dark"] .winter-scene{
+  --ws-sky:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent 99%),radial-gradient(1.2px 1.2px at 28% 8%,#e6f0ff,transparent 99%),
+           radial-gradient(1.6px 1.6px at 44% 22%,#fff,transparent 99%),radial-gradient(1.1px 1.1px at 63% 12%,#dbe8ff,transparent 99%),
+           radial-gradient(1.5px 1.5px at 77% 26%,#fff,transparent 99%),radial-gradient(1.2px 1.2px at 92% 15%,#e6f0ff,transparent 99%),
+           radial-gradient(1.3px 1.3px at 7% 40%,#dbe8ff,transparent 99%),radial-gradient(1.4px 1.4px at 54% 38%,#fff,transparent 99%),
+           radial-gradient(420px 320px at 84% 6%,rgba(186,214,255,.35),transparent 70%),
+           linear-gradient(180deg,#06142b 0%,#0d2648 45%,#173a66 80%,#1f4776 100%);
+  --ws-far-a:#2a4a78;--ws-far-b:#1d3558;--ws-far-snow:#dce8f6;--ws-mid:#2b4a74;--ws-near-a:#dbe6f3;--ws-near-b:#a9bed8;
+  --ws-tree:#16473a;--ws-trunk:#3a2c22;--ws-cap:#eef4fb;--ws-spark:#fff}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .winter-scene{
+  --ws-sky:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent 99%),radial-gradient(1.2px 1.2px at 28% 8%,#e6f0ff,transparent 99%),
+           radial-gradient(1.6px 1.6px at 44% 22%,#fff,transparent 99%),radial-gradient(1.1px 1.1px at 63% 12%,#dbe8ff,transparent 99%),
+           radial-gradient(1.5px 1.5px at 77% 26%,#fff,transparent 99%),radial-gradient(1.2px 1.2px at 92% 15%,#e6f0ff,transparent 99%),
+           radial-gradient(1.3px 1.3px at 7% 40%,#dbe8ff,transparent 99%),radial-gradient(1.4px 1.4px at 54% 38%,#fff,transparent 99%),
+           radial-gradient(420px 320px at 84% 6%,rgba(186,214,255,.35),transparent 70%),
+           linear-gradient(180deg,#06142b 0%,#0d2648 45%,#173a66 80%,#1f4776 100%);
+  --ws-far-a:#2a4a78;--ws-far-b:#1d3558;--ws-far-snow:#dce8f6;--ws-mid:#2b4a74;--ws-near-a:#dbe6f3;--ws-near-b:#a9bed8;
+  --ws-tree:#16473a;--ws-trunk:#3a2c22;--ws-cap:#eef4fb;--ws-spark:#fff}}
+.ws-far-a{stop-color:var(--ws-far-a)}.ws-far-b{stop-color:var(--ws-far-b)}
+.ws-far-snow{fill:var(--ws-far-snow);opacity:.95}.ws-mid{fill:var(--ws-mid)}
 .ws-near-a{stop-color:var(--ws-near-a)}.ws-near-b{stop-color:var(--ws-near-b)}
 .ws-tree{fill:var(--ws-tree)}.ws-trunk{fill:var(--ws-trunk)}.ws-cap{fill:var(--ws-cap)}
-.ws-trees-far{opacity:.75}
+.ws-trees-far{opacity:.8}
+.ws-sparkle{stroke:var(--ws-spark);stroke-width:2;stroke-linecap:round;opacity:.9}
+/* osmon ustidagi matn aniq o'qilsin: sarlavha va bo'sh holat yozuvi */
+html.winter .off-head h1,html.winter .pagehead h2{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+html.winter[data-theme="dark"] .off-head h1,html.winter[data-theme="dark"] .pagehead h2{text-shadow:0 1px 3px rgba(0,0,0,.5)}
+html.winter .off-empty{background:color-mix(in srgb,var(--surface) 88%,transparent)}
+@media print{.winter-scene{display:none!important}html.winter body{background:#fff}}
 </style>
 <style>
 /* oflayn ilova: ro'yxat / muharrir ekranlari */
@@ -1764,14 +1792,14 @@ html[data-theme="dark"] .winter-scene{--ws-far:#1c2b44;--ws-far-snow:#c9d9ec;--w
 .m-editor input.numin::placeholder,.m-editor #m-qty::placeholder{color:transparent}
 .off-ver{margin:18px 0 8px;text-align:center;color:var(--muted);font-size:12px}
 #update-bar{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-/* qishki manzara ro'yxat ekranida (saytdagi bosh sahifa bilan bir xil) */
+/* qishki fon — ro'yxatda ham, muharrirda ham (saytdagi bilan bir xil, css: .winter-scene) */
 html.winter.m-home body{padding-bottom:clamp(130px,24vh,240px)}
-html.winter.m-home .top,html.winter.m-home #home{position:relative;z-index:1}
 </style>
 </head>
 <body class="in">
-<div class="home-only"><div class="winter-scene" aria-hidden="true">
-  <svg viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
+<div class="winter-scene" aria-hidden="true">
+  <div class="ws-sky"></div>
+  <svg viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <symbol id="ws-pine" viewBox="0 0 40 80">
         <rect x="18" y="66" width="4" height="14" class="ws-trunk"/>
@@ -1781,28 +1809,35 @@ html.winter.m-home .top,html.winter.m-home #home{position:relative;z-index:1}
       <linearGradient id="ws-near-g" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0" class="ws-near-a"/><stop offset="1" class="ws-near-b"/>
       </linearGradient>
+      <linearGradient id="ws-far-g" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" class="ws-far-a"/><stop offset="1" class="ws-far-b"/>
+      </linearGradient>
     </defs>
-    <!-- uzoq tog'lar -->
-    <path class="ws-far" d="M0 150 90 104 150 128 250 70 330 118 420 92 520 132 610 84 700 120 800 60 880 108 980 86 1080 128 1170 78 1260 116 1350 94 1440 124V220H0Z"/>
-    <path class="ws-far-snow" d="M250 70 272 83 262 85 282 92 300 101 278 96 268 102 256 92 241 98 229 82ZM800 60 822 74 811 76 830 84 846 92 826 88 815 94 803 84 788 90 778 73ZM1170 78 1189 90 1179 92 1196 99 1208 105 1190 102 1180 107 1170 98 1157 103 1149 89Z"/>
+    <!-- uzoq tog'lar (qor cho'qqilari bilan) -->
+    <path fill="url(#ws-far-g)" d="M0 180 90 134 150 158 250 100 330 148 420 122 520 162 610 114 700 150 800 90 880 138 980 116 1080 158 1170 108 1260 146 1350 124 1440 154V260H0Z"/>
+    <path class="ws-far-snow" d="M250 100 272 113 262 115 282 122 300 131 278 126 268 132 256 122 241 128 229 112ZM800 90 822 104 811 106 830 114 846 122 826 118 815 124 803 114 788 120 778 103ZM1170 108 1189 120 1179 122 1196 129 1208 135 1190 132 1180 137 1170 128 1157 133 1149 119ZM610 114 626 124 618 126 633 132 640 137 626 134 618 139 609 131 598 135 594 124ZM90 134 105 143 98 145 112 151 117 155 104 152 97 156 89 149 79 153 75 143Z"/>
     <!-- o'rta tepaliklar va archalar -->
-    <path class="ws-mid" d="M0 170C120 140 220 150 320 160S520 136 640 150 860 172 980 152 1200 134 1300 150 1400 162 1440 158V220H0Z"/>
+    <path class="ws-mid" d="M0 200C120 170 220 180 320 190S520 166 640 180 860 202 980 182 1200 164 1300 180 1400 192 1440 188V260H0Z"/>
     <g class="ws-trees-far">
-      <use href="#ws-pine" x="96" y="122" width="22" height="44"/><use href="#ws-pine" x="118" y="132" width="16" height="32"/>
-      <use href="#ws-pine" x="430" y="118" width="24" height="48"/><use href="#ws-pine" x="455" y="128" width="17" height="34"/>
-      <use href="#ws-pine" x="900" y="124" width="22" height="44"/><use href="#ws-pine" x="1230" y="108" width="24" height="48"/>
-      <use href="#ws-pine" x="1256" y="120" width="17" height="34"/>
+      <use href="#ws-pine" x="96" y="152" width="22" height="44"/><use href="#ws-pine" x="118" y="162" width="16" height="32"/>
+      <use href="#ws-pine" x="300" y="158" width="20" height="40"/>
+      <use href="#ws-pine" x="430" y="148" width="24" height="48"/><use href="#ws-pine" x="455" y="158" width="17" height="34"/>
+      <use href="#ws-pine" x="700" y="150" width="20" height="40"/><use href="#ws-pine" x="718" y="160" width="15" height="30"/>
+      <use href="#ws-pine" x="900" y="154" width="22" height="44"/><use href="#ws-pine" x="1060" y="150" width="20" height="40"/>
+      <use href="#ws-pine" x="1230" y="138" width="24" height="48"/><use href="#ws-pine" x="1256" y="150" width="17" height="34"/>
     </g>
     <!-- yaqin qor qatlami -->
-    <path fill="url(#ws-near-g)" d="M0 196C160 176 300 186 440 192S700 178 860 186 1140 200 1280 186 1400 180 1440 184V220H0Z"/>
+    <path fill="url(#ws-near-g)" d="M0 226C160 206 300 216 440 222S700 208 860 216 1140 230 1280 216 1400 210 1440 214V260H0Z"/>
+    <path class="ws-sparkle" d="M210 222h2M520 218h2M760 214h2M980 224h2M1180 220h2"/>
     <g class="ws-trees-near">
-      <use href="#ws-pine" x="20" y="128" width="34" height="68"/><use href="#ws-pine" x="52" y="150" width="24" height="48"/>
-      <use href="#ws-pine" x="1340" y="118" width="40" height="80"/><use href="#ws-pine" x="1378" y="146" width="26" height="52"/>
-      <use href="#ws-pine" x="1310" y="160" width="20" height="40"/>
+      <use href="#ws-pine" x="20" y="158" width="34" height="68"/><use href="#ws-pine" x="52" y="180" width="24" height="48"/>
+      <use href="#ws-pine" x="170" y="192" width="18" height="36"/>
+      <use href="#ws-pine" x="1340" y="148" width="40" height="80"/><use href="#ws-pine" x="1378" y="176" width="26" height="52"/>
+      <use href="#ws-pine" x="1310" y="190" width="20" height="40"/>
     </g>
   </svg>
 </div>
-</div>
+
 <header class="top">
   <div class="wrap">
     <button type="button" class="btn sm editor-only" id="home-btn">← <span data-t="Smetalar">Smetalar</span></button>
@@ -1847,7 +1882,7 @@ html.winter.m-home .top,html.winter.m-home #home{position:relative;z-index:1}
       <button type="button" class="btn" id="import-btn" data-t="Zaxiradan tiklash">Zaxiradan tiklash</button>
     </div>
   </section>
-  <p class="off-ver"><span data-t="Versiya">Versiya</span>: 2026-12-24 00:25</p>
+  <p class="off-ver"><span data-t="Versiya">Versiya</span>: 2026-12-25 15:23</p>
 </main>
 
 <div id="modal" hidden></div>
@@ -2840,16 +2875,16 @@ document.querySelectorAll("[data-l-off]").forEach(function(b){b.setAttribute("da
     var dark = isDark();
     if (sprites && spriteDark === dark) return;
     spriteDark = dark;
-    // yorug' rejimda oq qor oq fonda ko'rinmaydi — uchqun yaxlit, muzday ko'kish-kulrang (halqasiz)
-    var core = dark ? "255,255,255" : "176,201,226", edge = dark ? "220,235,255" : "176,201,226";
+    // uchqun — oq; yorug' rejimda chetida ko'k yumshoq ko'k nur bor, shunda u ko'k osmonda ham, oq qorda ham aniq ko'rinadi
+    var core = "255,255,255", edge = dark ? "220,235,255" : "120,172,224";
     sprites = { soft: [], crystal: [] };
     for (var i = 0; i < 3; i++) {                      // 0 — uzoq (xira), 1 — o'rta, 2 — yaqin (aniq)
       var R = 32, c = document.createElement("canvas"); c.width = c.height = R * 2;
       var g = c.getContext("2d"), gr = g.createRadialGradient(R, R, 0, R, R, R);
-      var hard = [0.25, 0.45, 0.62][i];
+      var hard = dark ? [0.25, 0.45, 0.62][i] : [0.35, 0.55, 0.68][i];
       gr.addColorStop(0, "rgba(" + core + ",1)");
       gr.addColorStop(hard, "rgba(" + core + ",.95)");
-      gr.addColorStop(Math.min(hard + 0.22, 0.92), "rgba(" + edge + "," + (dark ? 0.35 : 0.45) + ")");
+      gr.addColorStop(Math.min(hard + 0.22, 0.92), "rgba(" + edge + "," + (dark ? 0.35 : 0.42) + ")");
       gr.addColorStop(1, "rgba(" + edge + ",0)");
       g.fillStyle = gr; g.beginPath(); g.arc(R, R, R, 0, Math.PI * 2); g.fill();
       sprites.soft.push(c);
@@ -2857,18 +2892,23 @@ document.querySelectorAll("[data-l-off]").forEach(function(b){b.setAttribute("da
     // olti qirrali kristall (yirik uchqunlar uchun)
     var S = 48, k = document.createElement("canvas"); k.width = k.height = S * 2;
     var x = k.getContext("2d"); x.translate(S, S);
-    x.strokeStyle = dark ? "rgba(255,255,255,.95)" : "rgba(150,182,214,.95)"; x.lineCap = "round";
-    for (var a = 0; a < 6; a++) {
-      x.save(); x.rotate(a * Math.PI / 3);
-      x.lineWidth = 4; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -S * 0.86); x.stroke();
-      x.lineWidth = 3;
-      [[0.42, 0.24], [0.64, 0.17]].forEach(function (b) {
-        x.beginPath(); x.moveTo(0, -S * b[0]); x.lineTo(-S * b[1], -S * (b[0] + b[1])); x.stroke();
-        x.beginPath(); x.moveTo(0, -S * b[0]); x.lineTo(S * b[1], -S * (b[0] + b[1])); x.stroke();
-      });
-      x.restore();
-    }
-    x.fillStyle = dark ? "#fff" : "rgb(150,182,214)"; x.beginPath(); x.arc(0, 0, 5, 0, Math.PI * 2); x.fill();
+    x.lineCap = "round";
+    // ikki o'tish: avval qalinroq ko'k "soya" (yorug' rejimda), ustidan oq kristall — har qanday fonda aniq
+    [[dark ? 0 : 7, "rgba(70,130,195,.75)"], [4, "rgba(255,255,255,.97)"]].forEach(function (pass) {
+      if (!pass[0]) return;
+      x.strokeStyle = pass[1];
+      for (var a = 0; a < 6; a++) {
+        x.save(); x.rotate(a * Math.PI / 3);
+        x.lineWidth = pass[0]; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -S * 0.86); x.stroke();
+        x.lineWidth = pass[0] * 0.75;
+        [[0.42, 0.24], [0.64, 0.17]].forEach(function (b) {
+          x.beginPath(); x.moveTo(0, -S * b[0]); x.lineTo(-S * b[1], -S * (b[0] + b[1])); x.stroke();
+          x.beginPath(); x.moveTo(0, -S * b[0]); x.lineTo(S * b[1], -S * (b[0] + b[1])); x.stroke();
+        });
+        x.restore();
+      }
+    });
+    x.fillStyle = "#fff"; x.beginPath(); x.arc(0, 0, 5, 0, Math.PI * 2); x.fill();
     sprites.crystal.push(k);
   }
 
@@ -2882,7 +2922,7 @@ document.querySelectorAll("[data-l-off]").forEach(function(b){b.setAttribute("da
     var z = Math.pow(Math.random(), 1.7);              // ko'pchiligi uzoqda — haqiqiy chuqurlik hissi
     var layer = z < 0.4 ? 0 : z < 0.78 ? 1 : 2;
     var r = 0.7 + z * 3.4 + (layer === 2 ? rnd(0, 1.6) : 0);
-    var crystal = layer === 2 && r > 3.6 && Math.random() < 0.28;
+    var crystal = layer === 2 && r > 3.4 && Math.random() < 0.38;
     return {
       x: rnd(-40, W + 40), y: top ? rnd(-H, 0) : rnd(-20, H),
       z: z, layer: layer, r: crystal ? r * 1.9 : r, crystal: crystal,
@@ -2890,7 +2930,7 @@ document.querySelectorAll("[data-l-off]").forEach(function(b){b.setAttribute("da
       vx: 0, push: 0,
       swayA: rnd(0.3, 1.1) * (0.4 + z), swayF: rnd(0.4, 1.3), ph: rnd(0, Math.PI * 2),
       rot: rnd(0, Math.PI * 2), vr: rnd(-0.012, 0.012),
-      a: (layer === 0 ? rnd(0.35, 0.55) : layer === 1 ? rnd(0.55, 0.8) : rnd(0.8, 0.98)),
+      a: (layer === 0 ? rnd(0.5, 0.7) : layer === 1 ? rnd(0.7, 0.9) : rnd(0.88, 1)),
     };
   }
   function target() {
