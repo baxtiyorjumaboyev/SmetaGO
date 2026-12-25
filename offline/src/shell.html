@@ -37,13 +37,12 @@
 .m-editor input.numin::placeholder,.m-editor #m-qty::placeholder{color:transparent}
 .off-ver{margin:18px 0 8px;text-align:center;color:var(--muted);font-size:12px}
 #update-bar{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
-/* qishki manzara ro'yxat ekranida (saytdagi bosh sahifa bilan bir xil) */
+/* qishki fon — ro'yxatda ham, muharrirda ham (saytdagi bilan bir xil, css: .winter-scene) */
 html.winter.m-home body{padding-bottom:clamp(130px,24vh,240px)}
-html.winter.m-home .top,html.winter.m-home #home{position:relative;z-index:1}
 </style>
 </head>
 <body class="in">
-<div class="home-only">@@WINTER_SCENE@@</div>
+@@WINTER_SCENE@@
 <header class="top">
   <div class="wrap">
     <button type="button" class="btn sm editor-only" id="home-btn">← <span data-t="Smetalar">Smetalar</span></button>

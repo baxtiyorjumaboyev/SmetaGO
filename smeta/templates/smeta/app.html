@@ -5,6 +5,7 @@
   <title>{% if o %}{{ o.name }}{% else %}{% t "Smeta" %}{% endif %} · SmetaGo</title>
 </head>
 <body{% if o %} class="in"{% endif %} data-uid="{{ user.pk|default:'' }}">
+{% include "smeta/_winter_scene.html" %}
 <header class="top">
   <div class="wrap">
     {# Android ilovadagi kabi: "← Smetalar" — bosh sahifaga (Mening smetalarim) #}

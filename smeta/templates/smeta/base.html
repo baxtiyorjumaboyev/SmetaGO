@@ -26,6 +26,7 @@
 </head>
 {# Sarlavha — Android ilovadagi kabi: "← Smetalar", logotip, til / qor / rejim #}
 <body class="site in" data-uid="{{ user.pk|default:'' }}">
+{% include "smeta/_winter_scene.html" %}
 <header class="top">
   <div class="wrap">
     <a class="btn sm" href="{% url 'obyekt_list' %}">← <span>{% t "Smetalar" %}</span></a>

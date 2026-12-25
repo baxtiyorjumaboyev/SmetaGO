@@ -26,16 +26,16 @@
     var dark = isDark();
     if (sprites && spriteDark === dark) return;
     spriteDark = dark;
-    // yorug' rejimda oq qor oq fonda ko'rinmaydi — uchqun yaxlit, muzday ko'kish-kulrang (halqasiz)
-    var core = dark ? "255,255,255" : "176,201,226", edge = dark ? "220,235,255" : "176,201,226";
+    // uchqun — oq; yorug' rejimda chetida ko'k yumshoq ko'k nur bor, shunda u ko'k osmonda ham, oq qorda ham aniq ko'rinadi
+    var core = "255,255,255", edge = dark ? "220,235,255" : "120,172,224";
     sprites = { soft: [], crystal: [] };
     for (var i = 0; i < 3; i++) {                      // 0 — uzoq (xira), 1 — o'rta, 2 — yaqin (aniq)
       var R = 32, c = document.createElement("canvas"); c.width = c.height = R * 2;
       var g = c.getContext("2d"), gr = g.createRadialGradient(R, R, 0, R, R, R);
-      var hard = [0.25, 0.45, 0.62][i];
+      var hard = dark ? [0.25, 0.45, 0.62][i] : [0.35, 0.55, 0.68][i];
       gr.addColorStop(0, "rgba(" + core + ",1)");
       gr.addColorStop(hard, "rgba(" + core + ",.95)");
-      gr.addColorStop(Math.min(hard + 0.22, 0.92), "rgba(" + edge + "," + (dark ? 0.35 : 0.45) + ")");
+      gr.addColorStop(Math.min(hard + 0.22, 0.92), "rgba(" + edge + "," + (dark ? 0.35 : 0.42) + ")");
       gr.addColorStop(1, "rgba(" + edge + ",0)");
       g.fillStyle = gr; g.beginPath(); g.arc(R, R, R, 0, Math.PI * 2); g.fill();
       sprites.soft.push(c);
@@ -43,18 +43,23 @@
     // olti qirrali kristall (yirik uchqunlar uchun)
     var S = 48, k = document.createElement("canvas"); k.width = k.height = S * 2;
     var x = k.getContext("2d"); x.translate(S, S);
-    x.strokeStyle = dark ? "rgba(255,255,255,.95)" : "rgba(150,182,214,.95)"; x.lineCap = "round";
-    for (var a = 0; a < 6; a++) {
-      x.save(); x.rotate(a * Math.PI / 3);
-      x.lineWidth = 4; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -S * 0.86); x.stroke();
-      x.lineWidth = 3;
-      [[0.42, 0.24], [0.64, 0.17]].forEach(function (b) {
-        x.beginPath(); x.moveTo(0, -S * b[0]); x.lineTo(-S * b[1], -S * (b[0] + b[1])); x.stroke();
-        x.beginPath(); x.moveTo(0, -S * b[0]); x.lineTo(S * b[1], -S * (b[0] + b[1])); x.stroke();
-      });
-      x.restore();
-    }
-    x.fillStyle = dark ? "#fff" : "rgb(150,182,214)"; x.beginPath(); x.arc(0, 0, 5, 0, Math.PI * 2); x.fill();
+    x.lineCap = "round";
+    // ikki o'tish: avval qalinroq ko'k "soya" (yorug' rejimda), ustidan oq kristall — har qanday fonda aniq
+    [[dark ? 0 : 7, "rgba(70,130,195,.75)"], [4, "rgba(255,255,255,.97)"]].forEach(function (pass) {
+      if (!pass[0]) return;
+      x.strokeStyle = pass[1];
+      for (var a = 0; a < 6; a++) {
+        x.save(); x.rotate(a * Math.PI / 3);
+        x.lineWidth = pass[0]; x.beginPath(); x.moveTo(0, 0); x.lineTo(0, -S * 0.86); x.stroke();
+        x.lineWidth = pass[0] * 0.75;
+        [[0.42, 0.24], [0.64, 0.17]].forEach(function (b) {
+          x.beginPath(); x.moveTo(0, -S * b[0]); x.lineTo(-S * b[1], -S * (b[0] + b[1])); x.stroke();
+          x.beginPath(); x.moveTo(0, -S * b[0]); x.lineTo(S * b[1], -S * (b[0] + b[1])); x.stroke();
+        });
+        x.restore();
+      }
+    });
+    x.fillStyle = "#fff"; x.beginPath(); x.arc(0, 0, 5, 0, Math.PI * 2); x.fill();
     sprites.crystal.push(k);
   }
 
@@ -68,7 +73,7 @@
     var z = Math.pow(Math.random(), 1.7);              // ko'pchiligi uzoqda — haqiqiy chuqurlik hissi
     var layer = z < 0.4 ? 0 : z < 0.78 ? 1 : 2;
     var r = 0.7 + z * 3.4 + (layer === 2 ? rnd(0, 1.6) : 0);
-    var crystal = layer === 2 && r > 3.6 && Math.random() < 0.28;
+    var crystal = layer === 2 && r > 3.4 && Math.random() < 0.38;
     return {
       x: rnd(-40, W + 40), y: top ? rnd(-H, 0) : rnd(-20, H),
       z: z, layer: layer, r: crystal ? r * 1.9 : r, crystal: crystal,
@@ -76,7 +81,7 @@
       vx: 0, push: 0,
       swayA: rnd(0.3, 1.1) * (0.4 + z), swayF: rnd(0.4, 1.3), ph: rnd(0, Math.PI * 2),
       rot: rnd(0, Math.PI * 2), vr: rnd(-0.012, 0.012),
-      a: (layer === 0 ? rnd(0.35, 0.55) : layer === 1 ? rnd(0.55, 0.8) : rnd(0.8, 0.98)),
+      a: (layer === 0 ? rnd(0.5, 0.7) : layer === 1 ? rnd(0.7, 0.9) : rnd(0.88, 1)),
     };
   }
   function target() {

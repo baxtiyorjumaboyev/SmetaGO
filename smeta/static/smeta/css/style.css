@@ -1650,10 +1650,8 @@ button[type="submit"].btn.pri.lg,form button.btn.pri.lg,form button.btn.pri.lg:h
 .snow-canvas{position:fixed;inset:0;pointer-events:none;z-index:35}
 .winterbtn[aria-pressed="true"]{color:#0284c7;border-color:#7dd3fc}
 .in .top .winterbtn[aria-pressed="true"],.winter .sb .winterbtn[aria-pressed="true"]{color:#bae6fd;border-color:rgba(186,230,253,.55)}
-/* muzday osmon: sahifa tepasida sovuq ko'kish nur */
-html.winter body{background:radial-gradient(1400px 520px at 50% -160px,rgba(170,205,238,.5),transparent 72%) no-repeat,var(--bg)}
-html.winter[data-theme="dark"] body{background:radial-gradient(1400px 560px at 50% -160px,rgba(72,120,190,.28),transparent 72%) no-repeat,var(--bg)}
-@media (prefers-color-scheme: dark){html.winter:not([data-theme="light"]) body{background:radial-gradient(1400px 560px at 50% -160px,rgba(72,120,190,.28),transparent 72%) no-repeat,var(--bg)}}
+/* muzday osmon — butun ekran fonida .winter-scene (pastda); body shaffof bo'ladi, aks holda fonni yopadi */
+html.winter body{background:transparent}
 /* sarlavha "tomi": ustida qor qatlami, ostida muz sumalaklari */
 html.winter .top{position:relative}
 html.winter .top::after,html.winter .tb::after,html.winter .ah::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 5px);height:22px;pointer-events:none;z-index:5;
@@ -1690,16 +1688,46 @@ body.home{padding-bottom:24px}
 .off-user form{margin:0}
 .home .netbadge{order:-1}
 
-/* ===== Qishki manzara (bosh sahifa pastida): tog'lar, qorli tepaliklar, archalar ===== */
+/* ===== Qishki fon (barcha sahifalar, sayt va Android ilova): osmon + qorli tog'lar va archalar =====
+ * Sahna ekranga mahkamlangan (fixed) va z-index:-1 — matn va kartalar doim ustida, aylantirganda fon joyida qoladi. */
 .winter-scene{display:none}
-html.winter .winter-scene{display:block;position:fixed;left:0;right:0;bottom:0;height:clamp(120px,22vh,230px);pointer-events:none;z-index:0}
-html.winter .winter-scene svg{width:100%;height:100%;display:block}
-html.winter body.home{padding-bottom:clamp(130px,24vh,240px)}
-html.winter .home .top,html.winter .home main{position:relative;z-index:1}
-.winter-scene{--ws-far:#d5e3f1;--ws-far-snow:#fff;--ws-mid:#e7f0f9;--ws-near-a:#fff;--ws-near-b:#f1f6fb;--ws-tree:#3f6b5a;--ws-trunk:#6b4f3a;--ws-cap:#fff}
-html[data-theme="dark"] .winter-scene{--ws-far:#1c2b44;--ws-far-snow:#c9d9ec;--ws-mid:#25385a;--ws-near-a:#cfdcec;--ws-near-b:#9fb3cc;--ws-tree:#173a33;--ws-trunk:#3a2c22;--ws-cap:#e3edf8}
-@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .winter-scene{--ws-far:#1c2b44;--ws-far-snow:#c9d9ec;--ws-mid:#25385a;--ws-near-a:#cfdcec;--ws-near-b:#9fb3cc;--ws-tree:#173a33;--ws-trunk:#3a2c22;--ws-cap:#e3edf8}}
-.ws-far{fill:var(--ws-far)}.ws-far-snow{fill:var(--ws-far-snow);opacity:.85}.ws-mid{fill:var(--ws-mid)}
+html.winter .winter-scene{display:block;position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.ws-sky{position:absolute;inset:0;background:var(--ws-sky)}
+html.winter .winter-scene svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(150px,27vh,290px);display:block}
+html.winter body.home{padding-bottom:clamp(150px,26vh,280px)}
+/* kunduzi: tiniq ko'k osmon, o'ng tepada qishki quyosh nuri */
+.winter-scene{
+  --ws-sky:radial-gradient(520px 360px at 86% 4%,rgba(255,246,214,.95),rgba(255,236,190,.35) 38%,transparent 70%),
+           linear-gradient(180deg,#4aa8ef 0%,#8acdf9 34%,#cdebff 66%,#eef8ff 100%);
+  --ws-far-a:#a9d3f3;--ws-far-b:#cfe6f8;--ws-far-snow:#fff;--ws-mid:#e4f2fc;--ws-near-a:#fff;--ws-near-b:#eaf4fc;
+  --ws-tree:#1f7a55;--ws-trunk:#7a5233;--ws-cap:#fff;--ws-spark:#fff}
+/* tunda: to'q ko'k osmon, yulduzlar va oy nuri */
+html[data-theme="dark"] .winter-scene{
+  --ws-sky:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent 99%),radial-gradient(1.2px 1.2px at 28% 8%,#e6f0ff,transparent 99%),
+           radial-gradient(1.6px 1.6px at 44% 22%,#fff,transparent 99%),radial-gradient(1.1px 1.1px at 63% 12%,#dbe8ff,transparent 99%),
+           radial-gradient(1.5px 1.5px at 77% 26%,#fff,transparent 99%),radial-gradient(1.2px 1.2px at 92% 15%,#e6f0ff,transparent 99%),
+           radial-gradient(1.3px 1.3px at 7% 40%,#dbe8ff,transparent 99%),radial-gradient(1.4px 1.4px at 54% 38%,#fff,transparent 99%),
+           radial-gradient(420px 320px at 84% 6%,rgba(186,214,255,.35),transparent 70%),
+           linear-gradient(180deg,#06142b 0%,#0d2648 45%,#173a66 80%,#1f4776 100%);
+  --ws-far-a:#2a4a78;--ws-far-b:#1d3558;--ws-far-snow:#dce8f6;--ws-mid:#2b4a74;--ws-near-a:#dbe6f3;--ws-near-b:#a9bed8;
+  --ws-tree:#16473a;--ws-trunk:#3a2c22;--ws-cap:#eef4fb;--ws-spark:#fff}
+@media (prefers-color-scheme: dark){html:not([data-theme="light"]) .winter-scene{
+  --ws-sky:radial-gradient(1.4px 1.4px at 12% 18%,#fff,transparent 99%),radial-gradient(1.2px 1.2px at 28% 8%,#e6f0ff,transparent 99%),
+           radial-gradient(1.6px 1.6px at 44% 22%,#fff,transparent 99%),radial-gradient(1.1px 1.1px at 63% 12%,#dbe8ff,transparent 99%),
+           radial-gradient(1.5px 1.5px at 77% 26%,#fff,transparent 99%),radial-gradient(1.2px 1.2px at 92% 15%,#e6f0ff,transparent 99%),
+           radial-gradient(1.3px 1.3px at 7% 40%,#dbe8ff,transparent 99%),radial-gradient(1.4px 1.4px at 54% 38%,#fff,transparent 99%),
+           radial-gradient(420px 320px at 84% 6%,rgba(186,214,255,.35),transparent 70%),
+           linear-gradient(180deg,#06142b 0%,#0d2648 45%,#173a66 80%,#1f4776 100%);
+  --ws-far-a:#2a4a78;--ws-far-b:#1d3558;--ws-far-snow:#dce8f6;--ws-mid:#2b4a74;--ws-near-a:#dbe6f3;--ws-near-b:#a9bed8;
+  --ws-tree:#16473a;--ws-trunk:#3a2c22;--ws-cap:#eef4fb;--ws-spark:#fff}}
+.ws-far-a{stop-color:var(--ws-far-a)}.ws-far-b{stop-color:var(--ws-far-b)}
+.ws-far-snow{fill:var(--ws-far-snow);opacity:.95}.ws-mid{fill:var(--ws-mid)}
 .ws-near-a{stop-color:var(--ws-near-a)}.ws-near-b{stop-color:var(--ws-near-b)}
 .ws-tree{fill:var(--ws-tree)}.ws-trunk{fill:var(--ws-trunk)}.ws-cap{fill:var(--ws-cap)}
-.ws-trees-far{opacity:.75}
+.ws-trees-far{opacity:.8}
+.ws-sparkle{stroke:var(--ws-spark);stroke-width:2;stroke-linecap:round;opacity:.9}
+/* osmon ustidagi matn aniq o'qilsin: sarlavha va bo'sh holat yozuvi */
+html.winter .off-head h1,html.winter .pagehead h2{text-shadow:0 1px 0 rgba(255,255,255,.55)}
+html.winter[data-theme="dark"] .off-head h1,html.winter[data-theme="dark"] .pagehead h2{text-shadow:0 1px 3px rgba(0,0,0,.5)}
+html.winter .off-empty{background:color-mix(in srgb,var(--surface) 88%,transparent)}
+@media print{.winter-scene{display:none!important}html.winter body{background:#fff}}
